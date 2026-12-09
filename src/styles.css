@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "@fontsource/vazirmatn/arabic-400.css";
+@import "@fontsource/vazirmatn/arabic-600.css";
+@import "@fontsource/vazirmatn/arabic-700.css";
+@import "@fontsource/vazirmatn/latin-400.css";
+@import "@fontsource/vazirmatn/latin-600.css";
+@import "@fontsource/vazirmatn/latin-700.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #f3eee4;
+  --color-paper-2: #fffdf8;
+  --color-ink: #1a1714;
+  --color-muted: #6e675e;
+  --color-line: #e3dacb;
+  --color-pine: #1e4d45;
+  --color-pine-2: #e6f2ee;
+  --color-brass: #8a6232;
+  --radius-card: 1.25rem;
+}
+
+.dark {
+  --color-paper: #12110f;
+  --color-paper-2: #1c1a17;
+  --color-ink: #f3eee6;
+  --color-muted: #a3998c;
+  --color-line: #322e28;
+  --color-pine: #8fcfb8;
+  --color-pine-2: #1a2c28;
+  --color-brass: #e2c98a;
+  color-scheme: dark;
+}
+
+html {
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-pine);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 420ms ease-out both;
+}
+
+.rise-2 {
+  animation-delay: 70ms;
+}
+
+.rise-3 {
+  animation-delay: 140ms;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  animation: caret-blink 1.05s step-end infinite;
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin-inline: 0.12em;
+  line-height: 1.15;
+}
+
+.math-num {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 0.35em 0.05em;
+  min-width: 0.8em;
+}
+
+.math-den {
+  padding: 0.05em 0.35em 0;
+  min-width: 0.8em;
+}
+
+.math-script {
+  font-size: 0.72em;
+  line-height: 1.05;
+}
+
+.paper-sheet {
+  background-color: var(--color-paper-2);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--color-line) 32px
+  );
+}
+
+.nav-link {
+  color: var(--color-muted);
+}
+
+.nav-link.active {
+  color: var(--color-pine);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .rise-2,
+  .rise-3,
+  .caret {
+    animation: none;
+  }
+}
